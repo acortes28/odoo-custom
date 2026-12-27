@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Vista de lista -->
+    <record id="view_gestion_proyecto_list"
+            model="ir.ui.view">
+
+        <field name="name">gestion.proyecto.list</field>
+        <field name="model">gestion.proyecto</field>
+
+        <field name="arch" type="xml">
+            <list string="Proyectos">
+                <field name="name"/>
+                <field name="responsable_id"/>
+                <field name="fecha_inicio"/>
+                <field name="estado"/>
+            </list>
+        </field>
+
+    </record>
+
+    <!-- Vista formulario -->
+    <record id="view_gestion_proyecto_form"
+            model="ir.ui.view">
+
+        <field name="name">gestion.proyecto.form</field>
+        <field name="model">gestion.proyecto</field>
+
+        <field name="arch" type="xml">
+            <form string="Proyecto">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="responsable_id"/>
+                        <field name="fecha_inicio"/>
+                        <field name="estado"/>
+                    </group>
+
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+
+    </record>
+
+    <!-- Acción -->
+    <record id="action_gestion_proyecto"
+            model="ir.actions.act_window">
+
+        <field name="name">Proyectos</field>
+        <field name="res_model">gestion.proyecto</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+    <!-- Menús -->
+    <menuitem
+        id="menu_gestion_root"
+        name="Gestión interna"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_gestion_proyectos"
+        name="Proyectos"
+        parent="menu_gestion_root"
+        action="action_gestion_proyecto"
+        sequence="10"/>
+
+</odoo>
