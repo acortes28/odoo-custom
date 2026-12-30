@@ -1,0 +1,308 @@
+.tc-home {
+    overflow: hidden;
+
+    // Carrusel principal
+    .tc-slider-home img, .tc-campaign img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    // Los más vendidos
+    .tc-best {
+        padding: 40px 15px 30px;
+
+        > h3 {
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            text-transform: uppercase;
+        }
+    }
+
+    .tc-best-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 24px;
+
+        button {
+            padding: 4px 0;
+            background: none;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            color: $tc-muted-2;
+            font-size: 14px;
+            font-weight: 600;
+
+            &.active {
+                border-color: $tc-red;
+                color: $tc-text;
+            }
+        }
+    }
+
+    .tc-row {
+        position: relative;
+    }
+
+    .tc-row-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .tc-row-item {
+        flex: 0 0 50%;
+        padding: 0 15px;
+        scroll-snap-align: start;
+
+        @media (min-width: 768px) { flex-basis: 33.333%; }
+        @media (min-width: 1200px) { flex-basis: 20%; }
+
+        .tc-card {
+            position: relative;
+            height: 100%;
+        }
+    }
+
+    .tc-row-arrow {
+        position: absolute;
+        top: 30%;
+        z-index: 4;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        background: $tc-white;
+        border: 1px solid $tc-line-pill;
+        border-radius: 50%;
+        font-size: 22px;
+        line-height: 30px;
+
+        &[data-dir="-1"] { left: 0; }
+        &[data-dir="1"] { right: 0; }
+    }
+
+    // Banners de categoría
+    .tc-banners {
+        --bs-gutter-x: 30px;
+        margin-bottom: 10px;
+    }
+
+    .tc-banner {
+        position: relative;
+        margin-bottom: 10px;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    .tc-banner-img {
+        display: block;
+        overflow: hidden;
+
+        img { transition: transform .5s; }
+    }
+
+    .tc-banner:hover .tc-banner-img img {
+        transform: scale(1.05);
+    }
+
+    .tc-banner-body {
+        text-align: center;
+
+        h4 {
+            margin: 12px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+    }
+
+    .tc-banner-links {
+        display: flex;
+        justify-content: center;
+        gap: 2px;
+        margin-bottom: 30px;
+
+        a {
+            padding: 8px 18px;
+            background: $tc-black;
+            color: $tc-white;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+
+            &:hover { background: $tc-red; }
+        }
+    }
+
+    // En escritorio el título y los botones van sobre la foto
+    @media (min-width: 992px) {
+        .tc-banner-body {
+            position: absolute;
+            inset: auto 0 8% 0;
+            color: $tc-white;
+            pointer-events: none;
+
+            h4 {
+                color: $tc-white;
+                font-size: 40px;
+                text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+            }
+        }
+
+        .tc-banner-links {
+            gap: 12px;
+            margin: 0;
+
+            a {
+                padding: 10px 26px;
+                background: $tc-white;
+                border-radius: 50px;
+                color: $tc-text;
+                pointer-events: auto;
+
+                &:hover { background: $tc-white; color: $tc-red; }
+            }
+        }
+    }
+
+    .tc-campaign {
+        display: block;
+        margin-bottom: 30px;
+    }
+}
+
+// Footer propio en lugar del nativo
+#wrapwrap > footer#bottom {
+    > #footer, > .o_footer_copyright {
+        display: none !important;
+    }
+}
+
+#wrapwrap .tc-footer {
+    background: $tc-white;
+    color: $tc-text;
+
+    .tc-news {
+        padding: 43px 15px 50px;
+        background: $tc-soft;
+        text-align: center;
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        p { font-size: 13px; }
+
+        .tc-news-offer {
+            font-size: 24px;
+            font-weight: 700;
+
+            @media (max-width: 767px) { font-size: 18px; }
+        }
+
+        small {
+            display: block;
+            margin-top: 10px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+    }
+
+    .tc-news-form {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 550px;
+        height: 48px;
+        margin: 0 auto;
+        padding: 2px 2px 2px 14px;
+        border: 1px solid $tc-muted;
+        color: $tc-muted;
+        font-size: 13px;
+
+        a {
+            padding: 0 24px;
+            background: $tc-red;
+            color: $tc-white;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 40px;
+            text-decoration: none;
+
+            &:hover { background: $tc-black; }
+        }
+    }
+
+    .tc-footer-cols {
+        padding-top: 20px;
+        padding-bottom: 30px;
+
+        h6 {
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            color: $tc-muted;
+            font-size: 12px;
+            line-height: 30px;
+            text-decoration: none;
+
+            &:hover { color: $tc-red; }
+        }
+    }
+
+    .tc-footer-logo { width: 81px; }
+
+    .tc-social {
+        display: flex;
+        gap: 24px;
+        margin-top: 16px;
+
+        a { font-size: 25px; }
+    }
+
+    .tc-footer-bar {
+        padding: 18px 15px;
+        background: $tc-bar;
+        color: $tc-white;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .tc-up {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 10;
+        width: 45px;
+        height: 45px;
+        background: $tc-white;
+        border-radius: 3px;
+        box-shadow: 0 0 3px rgba(0, 0, 0, .2);
+        color: $tc-text;
+        line-height: 45px;
+        text-align: center;
+    }
+}
+
+// El footer nativo es oscuro y sus títulos heredan blanco
+#wrapwrap > footer#bottom .tc-footer {
+    h3, h6 {
+        color: $tc-text;
+    }
+}

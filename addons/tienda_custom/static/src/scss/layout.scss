@@ -1,0 +1,115 @@
+.tc-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 15px;
+    background: $tc-black;
+    color: $tc-white;
+    font-size: 14px;
+    letter-spacing: .56px;
+    text-transform: uppercase;
+    text-align: center;
+
+    strong {
+        color: #da2127;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 767px) {
+        font-size: 10px;
+        letter-spacing: .4px;
+    }
+}
+
+.tc-topbar-msg {
+    display: none;
+
+    &.is-active {
+        display: block;
+    }
+}
+
+#wrapwrap > header#top {
+    nav.navbar {
+        min-height: 62px;
+        background-color: $tc-red !important;
+
+        .nav-link, .navbar-brand, .o_wsale_my_cart a, a, .btn, .navbar-toggler {
+            color: $tc-white;
+        }
+
+        .btn {
+            background: transparent;
+            border-color: transparent;
+        }
+
+        .top_menu .nav-link {
+            padding: 19px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .dropdown-menu a {
+            color: $tc-muted;
+        }
+
+        .my_cart_quantity {
+            background: $tc-text !important;
+            color: $tc-white;
+        }
+    }
+}
+
+// Migas: franja gris de ancho completo
+#wrapwrap .js_sale .breadcrumb {
+    padding: 18px 0 13px !important;
+    background: $tc-soft;
+    box-shadow: 0 0 0 100vmax $tc-soft;
+    clip-path: inset(0 -100vmax);
+    font-size: 13px;
+    text-transform: uppercase;
+
+    a, span {
+        color: $tc-text;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+    }
+
+    @media (max-width: 991px) {
+        .breadcrumb-item::before {
+            content: none !important;
+        }
+    }
+}
+
+#wrapwrap > footer#bottom {
+    font-size: 12px;
+
+    #footer section {
+        background-color: $tc-white !important;
+        color: $tc-text;
+    }
+
+    h5, h6 {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    #footer a {
+        color: $tc-muted;
+        line-height: 30px;
+
+        &:hover {
+            color: $tc-red;
+        }
+    }
+
+    .o_footer_copyright {
+        background-color: $tc-bar !important;
+        color: $tc-white;
+    }
+}

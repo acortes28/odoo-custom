@@ -1,0 +1,52 @@
+// Tokens de ui-spec/tokens.json
+$tc-red: #da2128;
+$tc-text: #222222;
+$tc-price: #1c1c1c;
+$tc-muted: #878787;
+$tc-muted-2: #8e8e8e;
+$tc-soft: #f6f6f8;
+$tc-bar: #383838;
+$tc-black: #000000;
+$tc-white: #ffffff;
+$tc-line: #cccccc;
+$tc-line-soft: #e5e5e5;
+$tc-line-pill: #dddddd;
+$tc-halo: 0 0 0 3px rgba(0, 0, 0, .15);
+$tc-font: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+#wrapwrap {
+    font-family: $tc-font;
+    color: $tc-text;
+
+    h1, h2, h3, h4, h5, h6, .btn, input, select {
+        font-family: $tc-font;
+    }
+
+    .btn-primary:not(.o_variant_pills) {
+        background-color: $tc-red;
+        border-color: $tc-red;
+        color: $tc-white;
+
+        &:hover {
+            background-color: $tc-text;
+            border-color: $tc-text;
+        }
+    }
+
+    a:focus-visible, button:focus-visible, .tc-tab:focus-visible {
+        outline: 2px solid $tc-text;
+        outline-offset: 2px;
+    }
+}
+
+// El configurador de producto se abre fuera de #wrapwrap
+.modal .btn-primary {
+    background-color: $tc-red;
+    border-color: $tc-red;
+    color: $tc-white;
+
+    &:hover {
+        background-color: $tc-text;
+        border-color: $tc-text;
+    }
+}

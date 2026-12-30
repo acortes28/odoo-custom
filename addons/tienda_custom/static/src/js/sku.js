@@ -7,11 +7,11 @@ publicWidget.registry.TiendaSku = publicWidget.Widget.extend({
     events: { click: "_onClick" },
 
     async _onClick() {
-        const sku = this.el.dataset.sku;
-        await navigator.clipboard.writeText(sku);
-        this.el.textContent = "SKU copiado";
+        const code = this.el.querySelector(".tc-sku-code");
+        await navigator.clipboard.writeText(this.el.dataset.sku);
+        code.textContent = "Copiado";
         setTimeout(() => {
-            this.el.textContent = `SKU: ${sku}`;
+            code.textContent = this.el.dataset.sku;
         }, 1500);
     },
 });

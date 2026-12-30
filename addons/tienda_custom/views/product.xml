@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Miniaturas verticales: opciones nativas de Odoo -->
+    <record id="website_sale.carousel_product_indicators_left" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+    <record id="website_sale.carousel_product_indicators_bottom" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <template id="product_page" inherit_id="website_sale.product" name="Tienda Custom: ficha">
+        <xpath expr="//section[@id='product_detail']" position="attributes">
+            <attribute name="t-attf-class" add="tc-product" separator=" "/>
+        </xpath>
+
+        <!-- Descripción corta: descripción de venta del producto -->
+        <xpath expr="//t[@t-call='website_sale.product_price']" position="after">
+            <p t-if="product.description_sale" class="tc-short" t-field="product.description_sale"/>
+        </xpath>
+
+        <xpath expr="//section[@id='product_detail']" position="after">
+            <t t-set="tc_specs" t-value="product.valid_product_template_attribute_line_ids._prepare_single_value_for_display()"/>
+            <t t-set="tc_info" t-value="not is_html_empty(product.description_ecommerce)"/>
+            <div class="container tc-tabs" t-if="tc_info or tc_specs">
+                <button type="button" t-if="tc_info" class="tc-tab is-active" aria-expanded="true">Mas información</button>
+                <div t-attf-class="tc-pane #{'is-active' if tc_info else 'd-none'}" id="tc-pane-info"/>
+                <t t-if="tc_specs">
+                    <button type="button" t-attf-class="tc-tab #{'' if tc_info else 'is-active'}" t-att-aria-expanded="'false' if tc_info else 'true'">Características</button>
+                    <div t-attf-class="tc-pane #{'' if tc_info else 'is-active'}">
+                        <table class="table table-bordered tc-specs">
+                            <tr t-foreach="tc_specs" t-as="attribute">
+                                <th t-field="attribute.name"/>
+                                <td>
+                                    <t t-foreach="tc_specs[attribute]" t-as="ptal">
+                                        <span t-field="ptal.product_template_value_ids._only_active().name"/><t t-if="not ptal_last">, </t>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='tc-pane-info']" position="inside">
+            <xpath expr="//div[@id='product_details']/div[@t-field='product.description_ecommerce']" position="move"/>
+        </xpath>
+
+        <xpath expr="//div[@id='oe_structure_website_sale_product_2']" position="before">
+            <div class="container tc-shipping">
+                <h3 class="tc-section-title">Envios y devoluciones</h3>
+                <p class="tc-subtitle">Información que debes conocer</p>
+                <div class="row">
+                    <div class="col-lg-3 tc-ship">
+                        <i class="fa fa-car" role="presentation"/>
+                        <div>
+                            <h6>Envio Gratis</h6>
+                            <p>Envío gratis a Santiago por compras mayores o iguales a $129.990 pesos.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 tc-ship">
+                        <i class="fa fa-shopping-bag" role="presentation"/>
+                        <div>
+                            <h6>Tiempos de envío</h6>
+                            <p>El tiempo de despacho es de 5 a 9 días hábiles para compras normales en la Web y para eventos Cyber el tiempo de despacho es de 5 a 15 días.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 tc-ship">
+                        <i class="fa fa-refresh" role="presentation"/>
+                        <div>
+                            <h6>Cambios y devoluciones</h6>
+                            <p>Para Nosotros es muy importante que te sientas satisfecho con tu compra. Por eso, todas las compras realizadas en www.hellyhasnenchile.cl están sujetas a la politicas de cambios y devoluciones.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 tc-ship">
+                        <i class="fa fa-lock" role="presentation"/>
+                        <div>
+                            <h6>Pago seguro</h6>
+                            <p>Webpay es la manera más simple, cómoda y segura de realizar transacciones por Internet con tarjetas de crédito o redcompra.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

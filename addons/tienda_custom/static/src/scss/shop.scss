@@ -1,0 +1,303 @@
+#wrapwrap .o_wsale_products_page {
+    // La tienda original no muestra buscador ni vista de lista sobre la grilla
+    .products_header .o_wsale_products_searchbar_form,
+    .products_header .o_wsale_apply_layout,
+    .o_wsale_filmstip_container {
+        display: none !important;
+    }
+
+    .products_header {
+        justify-content: flex-end !important;
+
+        > .btn,
+        .o_sortby_dropdown > .btn,
+        .o_pricelist_dropdown > .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 42px;
+            background: $tc-white;
+            border: 1px solid $tc-line-pill;
+            border-radius: 40px;
+            color: $tc-muted;
+            font-size: 13px;
+        }
+
+        .o_sortby_dropdown {
+            margin-right: 0 !important;
+
+            small {
+                color: $tc-muted !important;
+                font-size: inherit;
+            }
+        }
+    }
+
+    #o_wsale_products_grid {
+        --o-wsale-products-grid-gap: 30px !important;
+    }
+
+    // Paginación
+    .products_pager {
+        padding-top: 13px !important;
+        border-top: 1px solid $tc-line-pill;
+
+        .page-link {
+            background: transparent;
+            border: 0;
+            color: #5b5b5b;
+            font-size: 14px;
+
+            &:hover {
+                color: #ec0101;
+            }
+        }
+
+        .page-item.active .page-link {
+            color: #ec0101;
+        }
+    }
+}
+
+// Tarjeta
+#wrapwrap .oe_website_sale .oe_product_cart.tc-card {
+    display: flex;
+    flex-direction: column;
+    background: $tc-white;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    .oe_product_image {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border-radius: 0;
+
+        .oe_product_image_link {
+            width: 100%;
+            height: 100%;
+            padding: 0 !important;
+        }
+
+        img {
+            object-fit: contain !important;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+        }
+    }
+
+    // Cinta nativa presentada como etiqueta rectangular
+    .o_ribbon {
+        position: absolute;
+        inset: 6px auto auto 5px;
+        z-index: 2;
+        width: auto;
+        min-width: 90px;
+        height: auto;
+        padding: 3px 8px;
+        transform: none;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 14px;
+        text-align: center;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .tc-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 3;
+        opacity: 0;
+        transform: translate(-50%, 0);
+        transition: opacity .3s, transform .3s;
+    }
+
+    .tc-add {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 25px;
+        background: $tc-white;
+        border-radius: 40px;
+        color: $tc-text;
+        font-size: 12px;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover, &:focus-visible {
+            background: $tc-text;
+            color: $tc-white;
+        }
+    }
+
+    @media (hover: hover) {
+        .oe_product_image:hover::after,
+        .oe_product_image:focus-within::after {
+            opacity: 1;
+        }
+
+        .oe_product_image:hover .tc-overlay,
+        .oe_product_image:focus-within .tc-overlay {
+            opacity: 1;
+            transform: translate(-50%, -20px);
+        }
+    }
+
+    // Sin mouse no hay velo ni botón
+    @media (hover: none) {
+        .tc-overlay {
+            display: none;
+        }
+    }
+
+    .o_wsale_product_information {
+        position: static !important;
+        padding: 11px 0 0;
+        border-top: 2px solid $tc-line-soft;
+    }
+
+    .o_wsale_product_information_text {
+        flex: 0 0 auto;
+    }
+
+    .o_wsale_products_item_title {
+        min-height: 40px;
+        margin-bottom: 6px !important;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 13.2px;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+
+        a {
+            color: $tc-text !important;
+
+            &:hover {
+                color: $tc-red !important;
+            }
+        }
+    }
+
+    .tc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .tc-tag {
+        margin: 3px 0 10px;
+        padding: 5px;
+        background: $tc-black;
+        color: $tc-white;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .o_wsale_product_sub {
+        justify-content: flex-start !important;
+
+        > .o_wsale_product_btn {
+            display: none !important;
+        }
+    }
+
+    // Precio anterior a la izquierda del actual
+    .product_price {
+        display: flex;
+        gap: 6px;
+        text-align: left;
+
+        span, del, em {
+            font-size: 15px;
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        > span {
+            color: $tc-price;
+        }
+
+        del {
+            order: -1;
+            margin: 0 !important;
+            color: $tc-muted !important;
+        }
+    }
+
+    .tc-discount {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 2;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: $tc-red;
+        color: $tc-white;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 42px;
+        text-align: center;
+    }
+
+    .tc-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 9px 0 0;
+        padding: 0 0 0 1px;
+        list-style: none;
+
+        li {
+            margin-left: -1px;
+        }
+    }
+
+    .tc-size, .tc-color {
+        display: block;
+        border: 1px solid $tc-line;
+        background-color: $tc-white;
+
+        &:hover {
+            position: relative;
+            box-shadow: $tc-halo;
+        }
+    }
+
+    .tc-size {
+        min-width: 29px;
+        height: 35px;
+        padding: 0 10px;
+        color: $tc-black;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 33px;
+        text-align: center;
+    }
+
+    .tc-color {
+        width: 40px;
+        height: 60px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .tc-more a {
+        margin-left: 6px;
+        color: $tc-muted-2;
+        font-size: 12px;
+    }
+}

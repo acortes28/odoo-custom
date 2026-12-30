@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="home_card" name="Tienda Custom: tarjeta de portada">
+        <t t-set="product_href" t-value="product.website_url"/>
+        <t t-set="price" t-value="prices[product.id]"/>
+        <t t-set="base" t-value="price.get('base_price') or 0"/>
+        <form action="/shop/cart/update" method="post" class="oe_product_cart tc-card">
+            <div class="oe_product_image position-relative overflow-hidden">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <a t-att-href="product_href" class="oe_product_image_link d-block">
+                    <img t-att-src="website.image_url(product, 'image_512')" t-att-alt="product.name" class="w-100 h-100" loading="lazy"/>
+                </a>
+                <div class="tc-overlay">
+                    <!-- Con varias variantes hay que elegirlas en la ficha -->
+                    <t t-if="product.product_variant_count == 1">
+                        <input type="hidden" name="product_id" t-att-value="product.product_variant_id.id"/>
+                        <a href="#" role="button" class="a-submit tc-add">Agregar al Carro</a>
+                    </t>
+                    <a t-else="" t-att-href="product_href" class="tc-add">Agregar al Carro</a>
+                </div>
+            </div>
+            <span class="tc-discount" t-if="base and base &gt; price['price_reduce']">
+                -<t t-out="int(round((base - price['price_reduce']) * 100 / base))"/>%
+            </span>
+            <div class="o_wsale_product_information">
+                <h6 class="o_wsale_products_item_title"><a t-att-href="product_href" t-out="product.name"/></h6>
+                <div class="tc-tags">
+                    <t t-foreach="product.sudo().product_tag_ids.filtered('visible_on_ecommerce')" t-as="tag">
+                        <span class="tc-tag" t-out="tag.name"/>
+                    </t>
+                </div>
+                <div class="product_price">
+                    <span t-out="price['price_reduce']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <del t-if="base and base &gt; price['price_reduce']" t-out="base" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                </div>
+                <t t-call="tienda_custom.card_swatches"/>
+            </div>
+        </form>
+    </template>
+
+    <template id="home" inherit_id="website.homepage" name="Tienda Custom: portada">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <div class="tc-home">
+
+                <div id="tc-slider" class="carousel slide tc-slider-home" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#tc-slider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Banner 1"/>
+                    <button type="button" data-bs-target="#tc-slider" data-bs-slide-to="1" aria-label="Banner 2"/>
+                    <button type="button" data-bs-target="#tc-slider" data-bs-slide-to="2" aria-label="Banner 3"/>
+                    <button type="button" data-bs-target="#tc-slider" data-bs-slide-to="3" aria-label="Banner 4"/>
+                    <button type="button" data-bs-target="#tc-slider" data-bs-slide-to="4" aria-label="Banner 5"/>
+                    </div>
+                    <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <a t-att-href="'/shop'">
+                            <picture>
+                                <source media="(max-width: 991px)" srcset="/tienda_custom/static/src/img/home/slide-guia-m.webp"/>
+                                <img src="/tienda_custom/static/src/img/home/slide-guia.webp" alt="Guía de regalos" width="1920" height="620"/>
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a t-att-href="website._tc_category_url('Calzado')">
+                            <picture>
+                                <source media="(max-width: 991px)" srcset="/tienda_custom/static/src/img/home/slide-calzado-m.webp"/>
+                                <img src="/tienda_custom/static/src/img/home/slide-calzado.webp" alt="Promoción calzado segunda unidad" width="1920" height="620"/>
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a t-att-href="'/shop'">
+                            <picture>
+                                <source media="(max-width: 991px)" srcset="/tienda_custom/static/src/img/home/slide-polos-m.webp"/>
+                                <img src="/tienda_custom/static/src/img/home/slide-polos.webp" alt="Ofertas polos" width="1920" height="620"/>
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a t-att-href="'/shop?search=seven'">
+                            <picture>
+                                <source media="(max-width: 991px)" srcset="/tienda_custom/static/src/img/home/slide-seven-m.webp"/>
+                                <img src="/tienda_custom/static/src/img/home/slide-seven.webp" alt="Chaqueta Seven J" width="1920" height="620"/>
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="carousel-item">
+                        <a t-att-href="'/shop?search=coastal'">
+                            <picture>
+                                <source media="(max-width: 991px)" srcset="/tienda_custom/static/src/img/home/slide-coastal-m.webp"/>
+                                <img src="/tienda_custom/static/src/img/home/slide-coastal.webp" alt="Parka Coastal 3.0" width="1920" height="620"/>
+                            </picture>
+                        </a>
+                    </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#tc-slider" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"/><span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#tc-slider" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"/><span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+
+                <section class="tc-best oe_website_sale">
+                    <h3>Los más vendidos</h3>
+                    <t t-set="tc_tabs" t-value="website._tc_home_tabs()"/>
+                    <div class="tc-best-tabs" role="tablist">
+                        <button t-foreach="tc_tabs" t-as="tab" type="button" role="tab" data-bs-toggle="tab"
+                                t-attf-data-bs-target="#tc-best-{{tab_index}}" t-att-class="'active' if tab_first else None"
+                                t-att-aria-selected="'true' if tab_first else 'false'" t-out="tab[0]"/>
+                    </div>
+                    <div class="tab-content">
+                        <div t-foreach="tc_tabs" t-as="tab" t-attf-id="tc-best-{{tab_index}}" role="tabpanel"
+                             t-attf-class="tab-pane #{'show active' if tab_first else ''}">
+                            <t t-set="prices" t-value="tab[2]"/>
+                            <div class="tc-row" t-if="tab[1]">
+                                <button type="button" class="tc-row-arrow" data-dir="-1" aria-label="Anterior">‹</button>
+                                <div class="tc-row-track">
+                                    <div class="tc-row-item" t-foreach="tab[1]" t-as="product">
+                                        <t t-call="tienda_custom.home_card"/>
+                                    </div>
+                                </div>
+                                <button type="button" class="tc-row-arrow" data-dir="1" aria-label="Siguiente">›</button>
+                            </div>
+                            <p t-else="" class="text-center text-muted my-5">Aún no hay productos en esta categoría.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="row tc-banners">
+                <div class="col-md-6">
+                    <div class="tc-banner">
+                        <a t-att-href="website._tc_category_url('Hombre')" class="tc-banner-img" tabindex="-1">
+                            <img src="/tienda_custom/static/src/img/home/cat-vestuario.webp" alt="CHAQUETAS / VESTUARIO" width="950" height="699" loading="lazy"/>
+                        </a>
+                        <div class="tc-banner-body">
+                            <h4>CHAQUETAS / VESTUARIO</h4>
+                            <div class="tc-banner-links">
+                            <a t-att-href="website._tc_category_url('Hombre')">HOMBRE</a>
+                            <a t-att-href="website._tc_category_url('Mujer')">MUJER</a>
+                            <a t-att-href="website._tc_category_url('Niño')">NIÑO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="tc-banner">
+                        <a t-att-href="website._tc_category_url('Calzado')" class="tc-banner-img" tabindex="-1">
+                            <img src="/tienda_custom/static/src/img/home/cat-calzado.webp" alt="CALZADO" width="950" height="699" loading="lazy"/>
+                        </a>
+                        <div class="tc-banner-body">
+                            <h4>CALZADO</h4>
+                            <div class="tc-banner-links">
+                            <a t-att-href="website._tc_category_url('Calzado')">HOMBRE</a>
+                            <a t-att-href="website._tc_category_url('Mujer')">MUJER</a>
+                            <a t-att-href="website._tc_category_url('Niño')">NIÑO</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <a href="/shop" class="tc-campaign">
+                    <picture>
+                        <source media="(max-width: 991px)" srcset="/tienda_custom/static/src/img/home/campaign-m.webp"/>
+                        <img src="/tienda_custom/static/src/img/home/campaign.webp" alt="Spring Summer 2026" width="1382" height="446" loading="lazy"/>
+                    </picture>
+                </a>
+
+                <div class="row tc-banners">
+                <div class="col-md-6">
+                    <div class="tc-banner">
+                        <a t-att-href="website._tc_category_url('Accesorios')" class="tc-banner-img" tabindex="-1">
+                            <img src="/tienda_custom/static/src/img/home/cat-accesorios.webp" alt="ACCESORIOS" width="950" height="699" loading="lazy"/>
+                        </a>
+                        <div class="tc-banner-body">
+                            <h4>ACCESORIOS</h4>
+                            <div class="tc-banner-links">
+                            <a t-att-href="website._tc_category_url('Accesorios')">EXPLORAR</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="tc-banner">
+                        <a t-att-href="website._tc_category_url('Equipamiento')" class="tc-banner-img" tabindex="-1">
+                            <img src="/tienda_custom/static/src/img/home/cat-equipamiento.webp" alt="EQUIPAMIENTO" width="950" height="699" loading="lazy"/>
+                        </a>
+                        <div class="tc-banner-body">
+                            <h4>EQUIPAMIENTO</h4>
+                            <div class="tc-banner-links">
+                            <a t-att-href="website._tc_category_url('Equipamiento')">EXPLORAR</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

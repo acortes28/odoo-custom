@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Newsletter y footer. El footer nativo se oculta por CSS -->
+    <template id="footer" inherit_id="website.layout" name="Tienda Custom: newsletter y footer">
+        <xpath expr="//footer" position="inside">
+            <div class="tc-footer" t-if="not no_footer">
+                <div class="tc-news">
+                    <h3>Suscríbete al newsletter</h3>
+                    <p class="tc-news-offer">Y obtén un 20% de descuento en tu primera compra</p>
+                    <p>¡Además conoce las últimas novedades sobre nuestros productos y campañas de promoción!</p>
+                    <!-- La suscripción real requiere website_mass_mailing; por ahora lleva al contacto -->
+                    <div class="tc-news-form">
+                        <span>Ingresar tu email</span>
+                        <a href="/contactus">Suscribir</a>
+                    </div>
+                    <small>No acumulable con otros descuentos</small>
+                </div>
+                <div class="container tc-footer-cols">
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <a href="/"><img src="/tienda_custom/static/src/img/home/footer-logo.webp" alt="Helly Hansen" class="tc-footer-logo"/></a>
+                            <div class="tc-social">
+                                <a href="https://www.facebook.com/HHChile/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"/></a>
+                                <a href="https://www.instagram.com/hellyhansenchile/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"/></a>
+                                <a href="https://www.youtube.com/channel/UC9SwY2Hau9Wx36jbOSNRxvg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa fa-youtube"/></a>
+                            </div>
+                        </div>
+                    <div class="col-lg-2">
+                        <h6>Categorías</h6>
+                        <ul>
+                            <li><a t-att-href="website._tc_category_url('Hombre')">Hombre</a></li>
+                            <li><a t-att-href="website._tc_category_url('Mujer')">Mujer</a></li>
+                            <li><a t-att-href="website._tc_category_url('Niño')">Kids-Junior</a></li>
+                            <li><a t-att-href="website._tc_category_url('Equipamiento')">Equipo</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2">
+                        <h6>Información</h6>
+                        <ul>
+                            <li><a t-att-href="'#'">Términos y Condiciones en tiendas físicas</a></li>
+                            <li><a t-att-href="'#'">Sigue tu pedido</a></li>
+                            <li><a t-att-href="'#'">¿Demora en tu pedido?</a></li>
+                            <li><a t-att-href="'#'">Términos y Condiciones</a></li>
+                            <li><a t-att-href="'#'">Políticas de privacidad</a></li>
+                            <li><a t-att-href="'#'">Cambios y garantía</a></li>
+                            <li><a t-att-href="'#'">Plazo y costos de envío</a></li>
+                            <li><a t-att-href="'/contactus'">Contáctanos</a></li>
+                            <li><a t-att-href="'#'">Términos y Condiciones Black Days 2026</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2">
+                        <h6>Enlaces rápidos</h6>
+                        <ul>
+                            <li><a t-att-href="'#'">Nuestras Tiendas</a></li>
+                            <li><a t-att-href="'/contactus'">Ventas Corporativas</a></li>
+                            <li><a t-att-href="'/my/home'">Mi Cuenta</a></li>
+                            <li><a t-att-href="'#'">Guía de tallas</a></li>
+                            <li><a t-att-href="'#'">Instrucciones de lavado</a></li>
+                        </ul>
+                    </div>
+                    </div>
+                </div>
+                <div class="tc-footer-bar">Teléfono: +56223701355 - contacto@hellyhansen.cl</div>
+                <a href="#top" class="tc-up" aria-label="Volver arriba"><i class="fa fa-arrow-up"/></a>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

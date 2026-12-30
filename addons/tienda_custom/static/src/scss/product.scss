@@ -1,0 +1,344 @@
+#wrapwrap .tc-product {
+    // El buscador va en el header
+    .o_wsale_products_searchbar_form {
+        display: none !important;
+    }
+
+    #product_details {
+        h1 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+        .product_price {
+            h3 {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 8px;
+            }
+
+            .oe_price, .oe_default_price, .oe_compare_list_price {
+                margin: 0 !important;
+                font-size: 25px;
+                font-weight: 400;
+            }
+
+            .oe_price {
+                color: $tc-price;
+            }
+
+            .oe_default_price, .oe_compare_list_price {
+                order: -1;
+                color: $tc-muted !important;
+            }
+        }
+
+        .tc-short {
+            font-size: 18px;
+            line-height: 25.7px;
+        }
+
+        .attribute_name {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+
+            &::after {
+                content: ":";
+                position: static;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        // Tallas: píldoras y radios como cajas contiguas
+        .o_variant_pills {
+            height: 35px;
+            margin: 0 0 0 -1px !important;
+            padding: 0 20px;
+            background: $tc-white;
+            border: 1px solid $tc-line;
+            border-radius: 0;
+            color: $tc-text;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 33px;
+
+            &:hover, &.active {
+                position: relative;
+                box-shadow: $tc-halo;
+            }
+
+            &:focus-within {
+                outline: 2px solid $tc-text;
+            }
+        }
+
+        // Variantes de tipo radio, también como cajas (siguen accesibles por teclado)
+        li[data-attribute_display_type="radio"] {
+            .js_attribute_value .col-form-label {
+                padding: 0;
+                margin-left: -1px;
+            }
+
+            .form-check {
+                position: relative;
+                min-height: 0;
+                margin: 0;
+                padding: 0;
+            }
+
+            .form-check-input {
+                position: absolute;
+                opacity: 0;
+            }
+
+            .radio_input_value {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                height: 35px;
+                padding: 0 20px;
+                border: 1px solid $tc-line;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .form-check-input:checked + .radio_input_value,
+            .radio_input_value:hover {
+                position: relative;
+                box-shadow: $tc-halo;
+            }
+
+            .form-check-input:focus-visible + .radio_input_value {
+                outline: 2px solid $tc-text;
+            }
+        }
+
+        // Colores
+        .css_attribute_color {
+            width: 40px;
+            height: 60px;
+            border: 1px solid $tc-line;
+            border-radius: 0;
+
+            &::before {
+                display: none;
+            }
+
+            &:hover, &.active {
+                box-shadow: $tc-halo;
+            }
+
+            &:focus-within {
+                outline: 2px solid $tc-text;
+            }
+        }
+
+        .css_quantity {
+            width: 117px;
+            height: 40px;
+            border: 1px solid $tc-text;
+
+            .btn, input {
+                height: 38px;
+                border: 0;
+                background: transparent;
+                color: $tc-text;
+                font-size: 16px;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+            .btn {
+                display: flex;
+                align-items: center;
+                padding: 0 12px;
+            }
+        }
+
+        #add_to_cart_wrap {
+            margin-right: auto !important;
+        }
+
+        #add_to_cart {
+            height: 40px;
+            padding: 0 34px;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 38px;
+            text-transform: uppercase;
+
+            .fa {
+                display: none;
+            }
+        }
+
+        #product_attributes_simple {
+            display: none;
+        }
+    }
+
+    .tc-sku {
+        display: block;
+        margin: 16px 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        color: $tc-text;
+        font-size: 16px;
+    }
+
+    .tc-sku-code {
+        margin-left: 4px;
+        color: $tc-red;
+    }
+}
+
+// Pestañas en escritorio, acordeón en móvil
+.tc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+
+    .tc-tab {
+        order: 1;
+        height: 40px;
+        padding: 0 25px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 40px;
+        color: $tc-muted-2;
+        font-size: 14px;
+        font-weight: 600;
+
+        &.is-active {
+            border-color: $tc-text;
+            color: $tc-text;
+        }
+    }
+
+    .tc-pane {
+        order: 2;
+        display: none;
+        width: 100%;
+        padding-top: 24px;
+        font-size: 18px;
+        line-height: 25.7px;
+
+        &.is-active {
+            display: block;
+        }
+    }
+
+    .tc-specs {
+        font-size: 12px;
+
+        th {
+            width: 118px;
+            color: #5f5f5f;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-color: $tc-line-pill;
+        }
+    }
+
+    @media (max-width: 767px) {
+        flex-direction: column;
+        flex-wrap: nowrap;
+
+        .tc-tab, .tc-pane {
+            order: 0;
+        }
+
+        .tc-tab {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 12px;
+            background: $tc-soft;
+            border: 0;
+            border-radius: 0;
+            color: $tc-text;
+            font-size: 12px;
+
+            &::after {
+                content: "+";
+                width: 18px;
+                background: $tc-black;
+                color: $tc-white;
+            }
+
+            &.is-active::after {
+                content: "−";
+            }
+        }
+
+        .tc-pane {
+            padding: 0 17px 17px;
+        }
+    }
+}
+
+// Títulos de sección
+#wrapwrap .o_wsale_product_page {
+    .tc-section-title,
+    .o_wsale_alternative_products h4 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding-top: 60px;
+        font-size: 24px;
+        font-weight: 600;
+        text-transform: uppercase;
+
+        &::before, &::after {
+            content: "";
+            width: 60px;
+            border-top: 2px solid $tc-black;
+        }
+    }
+}
+
+.tc-shipping {
+    margin-bottom: 70px;
+
+    .tc-subtitle {
+        color: $tc-muted;
+        font-size: 14px;
+        font-style: italic;
+        text-align: center;
+    }
+
+    .tc-ship {
+        display: flex;
+        gap: 16px;
+        margin-top: 24px;
+
+        .fa {
+            color: $tc-red;
+            font-size: 36px;
+        }
+
+        h6 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 12px;
+        }
+    }
+}

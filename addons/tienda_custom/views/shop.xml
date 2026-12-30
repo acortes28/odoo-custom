@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="card_swatches" name="Tienda Custom: tallas y colores">
+            <div class="tc-swatches">
+                <t t-foreach="product.sudo().valid_product_template_attribute_line_ids" t-as="line">
+                    <t t-set="all_values" t-value="line.product_template_value_ids._only_active()"/>
+                    <!-- Solo lo que tiene stock; la fila se mantiene aunque quede un único valor -->
+                    <t t-set="values" t-value="product.sudo()._tc_valores_visibles(all_values)"/>
+                    <ul t-if="len(all_values) &gt; 1" class="tc-options" t-att-aria-label="line.attribute_id.name">
+                        <li t-foreach="values[:4]" t-as="value" t-att-title="value.name">
+                            <span t-if="value.image" class="tc-color"
+                                  t-attf-style="background-image: url(/web/image/product.template.attribute.value/#{value.id}/image)"/>
+                            <span t-elif="line.attribute_id.display_type == 'color' and value.html_color" class="tc-color"
+                                  t-attf-style="background-color: #{value.html_color}"/>
+                            <span t-else="" class="tc-size" t-out="value.name"/>
+                        </li>
+                        <li t-if="len(values) &gt; 4" class="tc-more">
+                            <a t-att-href="product_href">Más</a>
+                        </li>
+                    </ul>
+                </t>
+            </div>
+    </template>
+
+    <template id="product_card" inherit_id="website_sale.products_item" name="Tienda Custom: tarjeta">
+        <xpath expr="//form[hasclass('oe_product_cart')]" position="attributes">
+            <attribute name="class" add="tc-card" separator=" "/>
+        </xpath>
+
+        <!-- Botón sobre la foto. La clase o_wsale_product_btn la usa el JS de Odoo -->
+        <xpath expr="//div[hasclass('oe_product_image')]" position="inside">
+            <t t-set="tc_variant_id" t-value="product._get_first_possible_variant_id()"/>
+            <div class="o_wsale_product_btn tc-overlay" t-if="tc_variant_id and product._website_show_quick_add()">
+                <input name="product_id" t-att-value="tc_variant_id" type="hidden"/>
+                <input name="product_template_id" t-att-value="product.id" type="hidden"/>
+                <a href="#" role="button" class="a-submit tc-add">Agregar al Carro</a>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_wsale_product_information_text')]" position="inside">
+            <div class="tc-tags">
+                <t t-foreach="product.sudo().product_tag_ids.filtered('visible_on_ecommerce')" t-as="tag">
+                    <span class="tc-tag" t-out="tag.name"/>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_wsale_product_sub')]" position="after">
+            <t t-set="tc_prices" t-value="get_product_prices(product)"/>
+            <t t-set="tc_base" t-value="tc_prices.get('base_price') or 0"/>
+            <span class="tc-discount" t-if="tc_base and tc_base &gt; tc_prices['price_reduce']">
+                -<t t-out="int(round((tc_base - tc_prices['price_reduce']) * 100 / tc_base))"/>%
+            </span>
+            <t t-call="tienda_custom.card_swatches"/>
+        </xpath>
+    </template>
+
+</odoo>

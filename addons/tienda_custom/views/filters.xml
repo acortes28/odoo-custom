@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Panel de filtros. tc_prefix evita ids repetidos entre escritorio y móvil -->
+    <template id="filters_panel" name="Tienda Custom: panel de filtros">
+        <form class="js_attributes tc-filters" method="get">
+            <input t-if="category" type="hidden" name="category" t-att-value="category.id"/>
+            <input type="hidden" name="search" t-att-value="search"/>
+            <input type="hidden" name="order" t-att-value="order"/>
+
+            <details class="tc-filter" open="open" t-if="available_min_price is not None and available_min_price != available_max_price">
+                <summary>Precio</summary>
+                <t t-set="tc_floor" t-value="int(available_min_price)"/>
+                <t t-set="tc_ceil" t-value="int(available_max_price) + (1 if available_max_price % 1 else 0)"/>
+                <t t-set="tc_low" t-value="int(min_price)"/>
+                <t t-set="tc_high" t-value="int(max_price) + (1 if max_price % 1 else 0)"/>
+                <div class="tc-price" t-att-data-symbol="website.currency_id.symbol">
+                    <input type="hidden" name="min_price" class="tc-min-value" t-att-value="tc_low"
+                           t-att-disabled="'disabled' if tc_low &lt;= tc_floor else None"/>
+                    <input type="hidden" name="max_price" class="tc-max-value" t-att-value="tc_high"
+                           t-att-disabled="'disabled' if tc_high &gt;= tc_ceil else None"/>
+                    <div class="tc-price-tags">
+                        <output class="tc-min-label"/>
+                        <output class="tc-max-label"/>
+                    </div>
+                    <div class="tc-price-row">
+                        <div class="tc-slider">
+                            <input type="range" class="tc-min" aria-label="Precio mínimo" step="1"
+                                   t-att-min="tc_floor" t-att-max="tc_ceil" t-att-value="tc_low"/>
+                            <input type="range" class="tc-max" aria-label="Precio máximo" step="1"
+                                   t-att-min="tc_floor" t-att-max="tc_ceil" t-att-value="tc_high"/>
+                        </div>
+                        <button type="submit" class="tc-apply">Filtrar</button>
+                    </div>
+                    <div class="tc-total"><t t-out="search_count"/> products</div>
+                </div>
+            </details>
+
+            <details class="tc-filter" open="open" t-if="tc_tags">
+                <summary>Tecnologia</summary>
+                <label class="tc-check" t-foreach="tc_tags" t-as="tag">
+                    <input type="checkbox" name="tags" t-att-value="tag.id"
+                           t-att-checked="'checked' if tag.id in tags else None"/>
+                    <span t-out="tag.name"/>
+                    <small>( <t t-out="tc_tag_counts[tag.id]"/>)</small>
+                </label>
+            </details>
+
+            <details class="tc-filter" open="open" t-if="tc_discounts">
+                <summary>Descuento</summary>
+                <label class="tc-check" t-foreach="tc_discounts" t-as="discount">
+                    <input type="checkbox" name="discount" t-att-value="discount[0]"
+                           t-att-checked="'checked' if discount[2] else None"/>
+                    <span><t t-out="discount[0]"/>%</span>
+                    <small>( <t t-out="discount[1]"/>)</small>
+                </label>
+            </details>
+
+            <t t-foreach="attributes" t-as="a">
+                <t t-set="values" t-value="a.value_ids.filtered(lambda v: tc_value_counts[v.id] or v.id in attrib_set)"/>
+                <details class="tc-filter" open="open" t-if="values">
+                    <summary t-out="a.name"/>
+                    <!-- Los atributos de tipo píldora (p. ej. Talla) se muestran como cajas -->
+                    <div t-if="a.display_type == 'pills' or a.name == 'Talla'" class="tc-boxes">
+                        <label t-foreach="values" t-as="v">
+                            <input type="checkbox" name="attribute_value" t-att-value="'%s-%s' % (a.id, v.id)"
+                                   t-att-checked="'checked' if v.id in attrib_set else None"/>
+                            <span t-out="v.name"/>
+                        </label>
+                    </div>
+                    <t t-else="">
+                        <label class="tc-check" t-foreach="values" t-as="v">
+                            <input type="checkbox" name="attribute_value" t-att-value="'%s-%s' % (a.id, v.id)"
+                                   t-att-checked="'checked' if v.id in attrib_set else None"/>
+                            <span t-out="v.name"/>
+                            <small>( <t t-out="tc_value_counts[v.id]"/>)</small>
+                        </label>
+                    </t>
+                </details>
+            </t>
+
+            <a t-if="attrib_set or tags or isFilteringByPrice or any(d[2] for d in tc_discounts)"
+               class="tc-clear" t-att-href="'/shop/category/%s' % slug(category) if category else '/shop'">
+                Limpiar filtros
+            </a>
+        </form>
+    </template>
+
+    <template id="filters_sidebar" inherit_id="website_sale.products" priority="40" name="Tienda Custom: filtros">
+        <!-- El panel nativo se desactiva y el propio ocupa su lugar -->
+        <xpath expr="//div[hasclass('o_wsale_products_grid_before_rail')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_products_grid_before_rail')]" position="after">
+            <t t-call="tienda_custom.filters_panel"/>
+        </xpath>
+    </template>
+
+    <template id="filters_offcanvas" inherit_id="website_sale.o_wsale_offcanvas" name="Tienda Custom: filtros móvil">
+        <xpath expr="//form[contains(@t-attf-class, 'js_attributes')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='website_sale.filter_products_price']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//div[@id='o_wsale_offcanvas_content']" position="inside">
+            <div class="d-lg-none">
+                <t t-call="tienda_custom.filters_panel"/>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

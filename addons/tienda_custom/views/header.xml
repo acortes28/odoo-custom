@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Barra de escritorio. En móvil se sigue usando la de Odoo (menú lateral) -->
+    <template id="header_nav" inherit_id="website.layout" name="Tienda Custom: navbar">
+        <xpath expr="//header" position="inside">
+            <nav class="tc-nav" aria-label="Principal">
+                <a href="/" class="tc-logo" t-field="website.logo" t-options="{'widget': 'image', 'height': 44}"/>
+
+                <ul class="tc-menu" role="menu">
+                    <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                        <t t-call="website.submenu">
+                            <t t-set="item_class" t-valuef="nav-item"/>
+                            <t t-set="link_class" t-valuef="nav-link"/>
+                        </t>
+                    </t>
+                </ul>
+
+                <div class="tc-actions">
+                    <button type="button" class="tc-search-open">
+                        <span>¿Qué estas buscando?</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22"/></svg>
+                    </button>
+
+                    <t t-set="tc_icon_account">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1-4 4-5 7.500-5s6.500 1 7.500 5"/></svg>
+                    </t>
+                    <a t-if="website.is_public_user()" href="/web/login" class="tc-icon" aria-label="Iniciar sesión" title="Iniciar sesión">
+                        <t t-out="tc_icon_account"/>
+                    </a>
+                    <div t-else="" class="dropdown">
+                        <button type="button" class="tc-icon" data-bs-toggle="dropdown" aria-label="Mi cuenta">
+                            <t t-out="tc_icon_account"/>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item" href="/my/home">Mi cuenta</a>
+                            <a class="dropdown-item" href="/web/session/logout?redirect=/">Cerrar sesión</a>
+                        </div>
+                    </div>
+
+                    <t t-set="tc_cart" t-value="request.session['website_sale_cart_quantity'] if 'website_sale_cart_quantity' in request.session else website.sale_get_order().cart_quantity or 0"/>
+                    <a href="/shop/cart" class="tc-icon" aria-label="Carrito" title="Carrito">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v19H2zM7 7v3a5 5 0 0 0 10 0V7"/></svg>
+                        <sup class="my_cart_quantity" t-out="tc_cart"/>
+                    </a>
+                </div>
+            </nav>
+
+            <dialog class="tc-search" aria-label="Buscar productos">
+                <button type="button" class="tc-search-close" aria-label="Cerrar">×</button>
+                <form action="/shop" method="get">
+                    <input type="search" name="search" placeholder="Buscar..." aria-label="Buscar" autofocus="autofocus"/>
+                </form>
+            </dialog>
+        </xpath>
+    </template>
+
+</odoo>

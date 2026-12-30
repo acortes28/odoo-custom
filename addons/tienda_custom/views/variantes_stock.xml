@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="variantes_con_stock" inherit_id="website_sale.variants">
+        <xpath expr="//t[@t-set='single']" position="after">
+            <t t-set="ptavs" t-value="product._tc_valores_visibles(ptavs)"/>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,4 @@
+// Oculta las tallas sin stock para el color elegido
+.variant_attribute[data-attribute_name="Talla"] .o_variant_pills.css_not_available:not(.active) {
+    display: none;
+}

@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Código del producto (clic para copiar), bajo los botones de compra -->
     <template id="product_sku" inherit_id="website_sale.product">
-        <xpath expr="//div[@id='product_details']/h1" position="after">
-            <button t-if="product.default_code"
-                    type="button"
-                    class="tc-sku btn btn-sm btn-light mb-2"
-                    t-att-data-sku="product.default_code">
-                SKU: <t t-out="product.default_code"/>
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="after">
+            <t t-set="tc_code" t-value="product_variant.default_code or product.default_code"/>
+            <button t-if="tc_code" type="button" class="tc-sku" t-att-data-sku="tc_code">
+                No.: <span class="tc-sku-code" t-out="tc_code"/>
             </button>
-        </xpath>
-    </template>
-
-    <template id="product_card" inherit_id="website_sale.products_item">
-        <xpath expr="//form[hasclass('oe_product_cart')]" position="attributes">
-            <attribute name="class" add="tc-card" separator=" "/>
         </xpath>
     </template>
 

@@ -1,0 +1,227 @@
+#wrapwrap .o_wsale_products_page #products_grid_before {
+    position: static !important;
+}
+
+#wrapwrap .tc-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+    padding: 24px 20px;
+    background: $tc-white;
+    border: 1px solid $tc-line-pill;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .1);
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 600;
+        color: $tc-text;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        // Línea bajo el título, al 70% del ancho
+        background: linear-gradient($tc-text, $tc-text) left bottom / 70% 2px no-repeat;
+        padding-bottom: 6px;
+
+        &::after {
+            content: "\f106";
+            font-family: FontAwesome;
+            font-size: 14px;
+            font-weight: 400;
+            color: $tc-muted;
+        }
+    }
+
+    details:not([open]) summary {
+        margin-bottom: 0;
+
+        &::after {
+            content: "\f107";
+        }
+    }
+
+    // Precio
+    .tc-price-tags {
+        display: flex;
+        justify-content: space-between;
+        padding-right: 64px;
+        margin-bottom: 6px;
+
+        output {
+            padding: 1px 5px;
+            background: #428bca;
+            border-radius: 3px;
+            color: $tc-white;
+            font-size: 12px;
+        }
+    }
+
+    .tc-price-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .tc-slider {
+        position: relative;
+        flex: 1;
+        height: 15px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 5px 0;
+            // Rojo solo entre los dos tiradores (--tc-from y --tc-to los fija filters.js).
+            // Se descuenta el ancho del tirador (15px) para que el corte quede en su centro.
+            background: linear-gradient(
+                to right,
+                #dadada calc(7.5px + (100% - 15px) * var(--tc-from, 0)),
+                #ff0000 0 calc(7.5px + (100% - 15px) * var(--tc-to, 1)),
+                #dadada 0
+            );
+            border-radius: 10px;
+        }
+
+        input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            margin: 0;
+            background: none;
+            appearance: none;
+            pointer-events: none;
+
+            &::-webkit-slider-thumb {
+                width: 15px;
+                height: 15px;
+                border: 0;
+                border-radius: 50%;
+                background: #ff0000;
+                appearance: none;
+                pointer-events: auto;
+                cursor: pointer;
+            }
+
+            &::-moz-range-thumb {
+                width: 15px;
+                height: 15px;
+                border: 0;
+                border-radius: 50%;
+                background: #ff0000;
+                pointer-events: auto;
+                cursor: pointer;
+            }
+
+            &:focus-visible::-webkit-slider-thumb {
+                outline: 2px solid $tc-text;
+            }
+        }
+    }
+
+    .tc-apply {
+        height: 24px;
+        padding: 0 10px;
+        background: $tc-text;
+        border: 0;
+        border-radius: 40px;
+        color: $tc-white;
+        font-size: 11px;
+    }
+
+    .tc-total {
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+    // Casillas
+    .tc-check {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 35px;
+        border-bottom: 1px solid #f0f0f0;
+        color: $tc-muted-2;
+        font-size: 12px;
+        cursor: pointer;
+
+        &:hover {
+            color: $tc-text;
+        }
+
+        input {
+            width: 13px;
+            height: 13px;
+            margin: 0;
+            accent-color: $tc-text;
+        }
+
+        small {
+            margin-left: auto;
+            color: #b1b1b1;
+            font-size: 12px;
+        }
+    }
+
+    // Tallas
+    .tc-boxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        label {
+            position: relative;
+            cursor: pointer;
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        span {
+            display: block;
+            min-width: 28px;
+            height: 35px;
+            padding: 0 10px;
+            border: 1px solid $tc-line;
+            color: $tc-black;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 33px;
+            text-align: center;
+        }
+
+        input:checked + span, label:hover span {
+            box-shadow: $tc-halo;
+        }
+
+        input:focus-visible + span {
+            outline: 2px solid $tc-text;
+        }
+    }
+
+    .tc-clear {
+        color: $tc-muted;
+        font-size: 12px;
+        text-decoration: underline;
+    }
+}
+
+// Dentro del panel móvil no lleva marco
+#wrapwrap #o_wsale_offcanvas .tc-filters {
+    border: 0;
+    box-shadow: none;
+}
+
+// El panel propio ya trae "Limpiar filtros"
+#wrapwrap #o_wsale_offcanvas > .offcanvas-body.border-top {
+    display: none !important;
+}

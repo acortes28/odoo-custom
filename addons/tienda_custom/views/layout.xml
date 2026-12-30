@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="layout" inherit_id="website.layout" name="Tienda Custom: barra y fuente">
+        <xpath expr="//head" position="inside">
+            <!-- Barlow reemplaza a DinPro mientras no se confirme la licencia -->
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&amp;display=swap"/>
+        </xpath>
+        <xpath expr="//header" position="before">
+            <div t-if="not no_header" class="tc-topbar">
+                <div class="tc-topbar-msg is-active">Suscríbete a nuestro <strong>newsletter</strong> y obtén un 20% en tu primera compra.</div>
+                <div class="tc-topbar-msg">¡New arrivals! - Spring Summer 2026 <strong>Explorar ahora</strong></div>
+                <div class="tc-topbar-msg">¿Quieres saber dónde está tu pedido? <strong>Haz clic aquí para tu seguimiento</strong></div>
+                <div class="tc-topbar-msg">Envío gratis en la Región Metropolitana por compras desde $129.990.</div>
+                <div class="tc-topbar-msg">Paga en 3 cuotas sin interés con Mercado Pago.</div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
